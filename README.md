@@ -58,3 +58,9 @@ tests/          pytest
 - B2B mode for travel agencies: one dashboard for all customer tickets
 - "Buy now or wait?" model trained on the stored price history
 - WhatsApp alerts
+
+## WordPress backend
+
+Agencies can manage tickets in WordPress with the
+[airfare-drop-alert-wp](https://github.com/kamrul12063/airfare-drop-alert-wp) plugin and run
+`python -m airfare check-wp --wp https://your-site.com --key <API key>`.

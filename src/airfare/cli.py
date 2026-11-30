@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from datetime import date, timedelta
 
@@ -53,7 +54,16 @@ def main(argv=None) -> None:
     c = sub.add_parser("check")
     c.add_argument("--provider", default="demo", choices=["demo", "amadeus"])
     sub.add_parser("demo")
+    w = sub.add_parser("check-wp", help="use the WordPress plugin as backend")
+    w.add_argument("--wp", required=True, help="WordPress site URL")
+    w.add_argument("--key", default=os.environ.get("WP_API_KEY", ""))
+    w.add_argument("--provider", default="demo", choices=["demo", "amadeus"])
     args = p.parse_args(argv)
+
+    if args.cmd == "check-wp":
+        from .wp import WordPressBackend, run
+        run(WordPressBackend(args.wp, args.key), get_provider(args.provider))
+        return
 
     if args.cmd == "demo":
         store = Store(":memory:")
