@@ -20,13 +20,15 @@ from .providers import PriceProvider
 
 class WordPressBackend:
     def __init__(self, base_url: str, api_key: str, timeout: int = 30):
-        self.base = base_url.rstrip("/") + "/wp-json/airfare/v1"
+        # ?rest_route= works on every WordPress site, with or without pretty permalinks
+        self.site = base_url.rstrip("/") + "/"
+        self.ns = "/airfare/v1"
         self.session = requests.Session()
         self.session.headers["X-Api-Key"] = api_key
         self.timeout = timeout
 
     def tickets(self) -> list[Ticket]:
-        r = self.session.get(f"{self.base}/tickets", timeout=self.timeout)
+        r = self.session.get(self.site, params={"rest_route": f"{self.ns}/tickets"}, timeout=self.timeout)
         r.raise_for_status()
         return [
             Ticket(t["owner"], t["origin"], t["destination"], date.fromisoformat(t["departure"]), t["carrier"],
@@ -35,7 +37,8 @@ class WordPressBackend:
         ]
 
     def report(self, ticket_id: int, price: float | None) -> dict:
-        r = self.session.post(f"{self.base}/checks", json={"ticket_id": ticket_id, "price": price}, timeout=self.timeout)
+        r = self.session.post(self.site, params={"rest_route": f"{self.ns}/checks"},
+                              json={"ticket_id": ticket_id, "price": price}, timeout=self.timeout)
         r.raise_for_status()
         return r.json()
 
