@@ -1,11 +1,15 @@
 # Airfare Drop Alert ✈️
 
+[![tests](https://github.com/kamrul12063/airfare-drop-alert/actions/workflows/tests.yml/badge.svg)](https://github.com/kamrul12063/airfare-drop-alert/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 You bought **Dhaka → Toronto for 1,200 USD**. Two weeks later the same flight
 costs 1,020 USD. Most people never find out.
 
 This tool keeps checking the **exact same itinerary** (same flights, same
 cabin) after you buy. It sends you a message when the price drops enough that
 rebooking really saves money.
+
+![Demo run](docs/demo.png)
 
 ## What makes it useful
 
